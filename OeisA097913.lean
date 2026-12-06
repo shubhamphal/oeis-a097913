@@ -1113,7 +1113,7 @@ private lemma gf (f : Fin 4 -> U) (p : Fin 4 -> ℂ)
     · have ⟨i,hi⟩:∃ i:Fin 4,m i≠0:=by
        by_contra h;apply hm;ext j;exact Classical.not_not.mp fun hj=>h ⟨j,hj⟩
       have a2:=Y (fun T:U=>T.coeff (m-Finsupp.single i 1)) (a0 i)
-      rw[MvPolynomial.coeff_pderiv,coeff_zero,
+      rw[MvPolynomial.coeff_pderiv,AddMonoidAlgebra.coeff_zero,Finsupp.zero_apply,
        tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr (Nat.pos_of_ne_zero hi))] at a2
       rw[ad (Ne.symm hm)];refine (mul_eq_zero.mp a2).resolve_right ?_
       have a3:0 < (((m-Finsupp.single i 1:Fin 4 →₀ ℕ) i):ℕ)+1:=Nat.succ_pos _
@@ -1414,7 +1414,7 @@ private lemma fg (d : ℕ) (P : U) : P∈bf d↔∃ Q:U,P=aeval aK Q ∧
       · rw[ai h,MvPolynomial.coeff_homogeneousComponent];split_ifs with hk
         · rfl
         · symm;by_contra z;exact hk ((q k).trans (h▸hR z))
-      · rw[ad h,MvPolynomial.coeff_homogeneousComponent,coeff_zero]
+      · rw[ad h,MvPolynomial.coeff_homogeneousComponent,AddMonoidAlgebra.coeff_zero,Finsupp.zero_apply]
         split_ifs with hk
         · by_contra z;exact h ((hR z).symm.trans ((q k).symm.trans hk))
         · rfl
@@ -1429,7 +1429,7 @@ private lemma fg (d : ℕ) (P : U) : P∈bf d↔∃ Q:U,P=aeval aK Q ∧
      exact mem_support_iff.mp hm (hc.trans (sum_eq_zero fun x _=>by
       split_ifs with hx
       · rw[coeff_monomial,ad (by rintro rfl;exact hne hx)]
-      · exact coeff_zero m))
+      · rfl))
    · have A:=hPi.2.2.2.2;conv_lhs at A=>rw[Q.as_sum]
      simp only[map_sum,l] at A;rw[<-map_sum] at A;have hc:=Y (fun T:U=>T.coeff m) (ff A)
      simp only[MvPolynomial.coeff_sum,coeff_monomial,
@@ -1487,7 +1487,7 @@ private lemma gh (m : ℕ) : FiniteDimensional ℂ (bf (2*m)) ∧
       rw[MvPolynomial.smul_monomial,smul_eq_mul,mul_one],
      AlgHom.map_smul_of_tower]
   have sM:=ff (h0.trans (map_zero _).symm);intro e;have A:=Y (fun T:U=>T.coeff e.1) sM
-  simp only[MvPolynomial.coeff_sum,coeff_monomial,coeff_zero] at A
+  simp only[MvPolynomial.coeff_sum,coeff_monomial,AddMonoidAlgebra.coeff_zero,Finsupp.zero_apply] at A
   rwa [sum_eq_single e (fun b _ hb=>ad (Subtype.coe_ne_coe.mpr hb))
     (fun h=>absurd (mem_univ e) h),ai rfl] at A
  have v:span ℂ (Set.range q) = ⊤ := by
@@ -7094,7 +7094,7 @@ private lemma iJ (k : ℕ) (F : ao -> ℂ) (q : bL k F) : ∃ Q:U,(∀ m∈Q.sup
    exact dy (gB (v c)) fun o D =>(K c o D).symm.trans (congrFun (Y Subtype.val
     hc) o)
   intro t;have h1:=Y (fun P:U=>P.coeff (l t.1)) h0
-  simp only[r,coeff_sum,coeff_monomial,coeff_zero] at h1
+  simp only[r,coeff_sum,coeff_monomial,AddMonoidAlgebra.coeff_zero,Finsupp.zero_apply] at h1
   rwa[sum_eq_single t (fun b _ hb=>ad fun e=>hb (cf (zB e))) (fun h=>absurd (mem_univ t) h),
    ai rfl] at h1
  rcases gC q with⟨N,M⟩;rcases iI L N (fun E _=>(iH k E).trans_eq (card_coe (cQ k)).symm) with⟨c,hc⟩
