@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA097913.oeis_a097913_poincare_gf",
+    "OeisA097913.oeis_a097913_generators_unimodular",
+    "OeisA097913.oeis_a097913_five_lattice_basis",
+    "OeisA097913.oeis_a097913",
+    "OeisA097913.oeis_a097913_odd_rank_factorization",
+    "OeisA097913.oeis_a097913_strictly_odd"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
